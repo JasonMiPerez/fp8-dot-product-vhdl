@@ -1,0 +1,8 @@
+__pycache__/
+*.cf
+*.o
+*.vcd
+*.ghw
+dot_product_tb
+stream_tb
+.DS_Store
