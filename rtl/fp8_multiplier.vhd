@@ -1,5 +1,5 @@
 -- fp8_multiplier.vhd
--- FP8 E4M3 x FP8 E4M3 -> FP16 E5M10 (IEEE 754 Half Precision)
+-- FP8 E4M3 x FP8 E4M3 -> FP16 E5M10 (binary16 encoding)
 --
 -- Input  FP8 E4M3:  bit7=S | bits6:3=E(4 bits, bias=7)  | bits2:0=M(3 bits)
 -- Output FP16 E5M10: bit15=S| bits14:10=E(5 bits, bias=15)| bits9:0=M(10 bits)
@@ -10,7 +10,7 @@
 --   result_sig      = (1.M_A) x (1.M_B) via mantissa_multiplier
 --   Normalize:  if product[7]='1' shift right 1, exp++
 --   Special:    Zero, Inf, NaN, Inf x 0 = NaN
---   Portfolio revision: exponent-zero inputs flush to zero; flags follow registered output.
+--   Exponent-zero inputs flush to zero; flags follow registered output.
 --
 -- Components reused from FP8 adder design:
 --   significand_adder.vhd  (inside mantissa_multiplier)

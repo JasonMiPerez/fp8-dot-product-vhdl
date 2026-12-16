@@ -13,9 +13,9 @@ flowchart LR
     B --> O[Output register and exception flags]
 ```
 
-This is Jason Perez's structural arithmetic project, packaged with an executable
-GHDL build and continuous-input verification. The arithmetic is deliberately
-simplified; its limits are part of the interface.
+I built this structural arithmetic design for CSC 342 and added a GHDL build and
+continuous-input tests. The arithmetic is deliberately simplified; its limits
+are part of the interface.
 
 ## Run the simulation
 
@@ -60,17 +60,16 @@ simulation coverage, not a proof over every floating-point input.
   produce a canonical NaN. The design does not implement full IEEE-754 arithmetic,
   gradual underflow, fused accumulation, or configurable rounding.
 
-## Source and release changes
+## Implementation history
 
 Eight RTL files retain the original register, shift-and-add multiplier, and
 structural tree decomposition; the ninth original file is the four-example testbench.
-For this release, filenames were normalized, the testbench now terminates,
-subnormal/underflow behavior was made explicitly flush-to-zero, and the multiplier's
-exception flags were aligned with its registered output. The new scoreboard tests
-latency at every cycle rather than waiting an extra cycle after each example.
+I normalized filenames, made the testbench terminate, defined subnormal/underflow
+behavior as flush-to-zero, and aligned the multiplier's exception flags with its
+registered output. The streaming scoreboard tests latency at every cycle; the
+original examples waited an extra cycle after each result.
 
-The HDL originated in Jason Perez's CSC 342 project and reuses components from his
-FP8-adder exercise. The textbook-style alignment/add/normalize structure is not
-claimed as a novel floating-point algorithm. Packaging, targeted fixes, and the
-additional tests were prepared with OpenAI Codex assistance. No hardware timing,
-resource utilization, or power result is claimed from this simulator run.
+I reused components from my FP8-adder exercise and followed the standard
+alignment/add/normalize structure. I used OpenAI Codex to help with build setup,
+targeted fixes, and additional tests. The simulator results do not measure hardware
+timing, resource utilization, or power.

@@ -1,6 +1,6 @@
 -- dot_product.vhd
 -- FP8 E4M3 Parallel Dot Product: X1*Y1 + X2*Y2 + X3*Y3 + X4*Y4
--- Output: FP16 E5M10 (IEEE 754 Half Precision)
+-- Output: FP16 E5M10 (binary16 encoding)
 --
 -- PART 2 — Input registers R1 and R2:
 --   R1 (r1_in, 32 bits): X4[31:24] | X3[23:16] | X2[15:8] | X1[7:0]

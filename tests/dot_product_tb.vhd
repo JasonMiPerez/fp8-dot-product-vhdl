@@ -1,9 +1,9 @@
 -- dot_product_tb.vhd
 -- Testbench for dot_product: X1*Y1 + X2*Y2 + X3*Y3 + X4*Y4
 -- Inputs: FP8 E4M3  |  Output: FP16 E5M10
--- Original four examples; portfolio build uses VHDL-2008.
+-- Four-example testbench; compile with VHDL-2008.
 --
--- Pipeline latency: 4 clock cycles
+-- Pipeline latency: four capture edges (input edge n to output edge n+3).
 --   Cycle 1: R1, R2 registers latch r1_in, r2_in
 --   Cycle 2: fp8_multiplier input regs latch X1..X4, Y1..Y4
 --   Cycle 3: fp8_multiplier output regs latch products P1..P4
@@ -229,7 +229,7 @@ begin
         report "================================================";
         report "All 4 dot product test cases complete.";
         report "Inputs:  FP8 E4M3 (8-bit, stored in 32-bit R1/R2)";
-        report "Output:  FP16 E5M10 (IEEE 754 Half Precision)";
+        report "Output:  FP16 E5M10 (binary16 encoding)";
         report "================================================";
         std.env.stop;
         wait;

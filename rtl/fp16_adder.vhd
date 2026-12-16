@@ -4,7 +4,7 @@
 --   Level 1 (parallel): XY12 = P1 + P2,  XY34 = P3 + P4
 --   Level 2:            DOTPR = XY12 + XY34
 --
--- FP16 E5M10 format (IEEE 754 Half Precision):
+-- FP16 E5M10 format (binary16 encoding):
 --   bit15=S | bits14:10=E(5 bits, bias=15) | bits9:0=M(10 bits)
 --   Value = (-1)^S x 2^(E-15) x 1.M
 --   Special: E=11111,M=0 -> +-Inf;  E=11111,M/=0 -> NaN
@@ -21,7 +21,7 @@
 --   3. Add or subtract significands based on signs
 --   4. Normalize (carry: shift right + exp++, leading zeros: shift left + exp--)
 --   5. Truncate to 10 mantissa bits (no rounding for simplicity)
--- Portfolio revision: exponent-zero inputs/results flush to zero (no gradual underflow).
+-- Exponent-zero inputs/results flush to zero (no gradual underflow).
 
 library ieee;
 use ieee.std_logic_1164.all;
